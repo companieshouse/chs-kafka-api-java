@@ -15,7 +15,7 @@ class ControllerExceptionHandlerTest {
         ProblemDetail response = handler.handleBadGateway(new BadGatewayException("downstream failed", new RuntimeException()));
 
         assertEquals(HttpStatus.BAD_GATEWAY.value(), response.getStatus());
-        assertEquals(ControllerExceptionHandler.INTERNAL_SERVER_ERROR, response.getDetail());
+        assertEquals("Bad gateway", response.getDetail());
     }
 
     @Test

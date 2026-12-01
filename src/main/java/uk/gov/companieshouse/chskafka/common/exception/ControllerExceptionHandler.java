@@ -43,7 +43,7 @@ public class ControllerExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = {BadGatewayException.class})
     public ProblemDetail handleBadGateway(BadGatewayException ex) {
         LOGGER.error("Error calling downstream service", ex, DataMapHolder.getLogMap());
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, INTERNAL_SERVER_ERROR);
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, "Bad gateway");
     }
 
     @ExceptionHandler(value = {SerDesException.class})

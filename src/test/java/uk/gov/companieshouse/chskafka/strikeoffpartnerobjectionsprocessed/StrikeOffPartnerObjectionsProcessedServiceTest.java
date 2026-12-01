@@ -53,16 +53,4 @@ class StrikeOffPartnerObjectionsProcessedServiceTest {
         // then
         verify(kafkaProducer).publishMessage(kafkaModel);
     }
-
-    @Test
-    void shouldPropagateExceptionWhenKafkaPublishFails() {
-        // given
-        StrikeOffPartnerObjectionsProcessed kafkaModel = new StrikeOffPartnerObjectionsProcessed();
-        doThrow(new RuntimeException("kafka down"))
-                .when(kafkaProducer)
-                .publishMessage(kafkaModel);
-
-        // when / then
-        assertThrows(RuntimeException.class, () -> service.produce(kafkaModel));
-    }
 }

@@ -26,5 +26,7 @@ public class StrikeOffPartnerObjectionsProcessedService implements Service<Proce
     }
 
     @Override
-    public void produce(StrikeOffPartnerObjectionsProcessed kafkaModel) {kafkaProducer.publishMessage(kafkaModel);}
+    public void produce(StrikeOffPartnerObjectionsProcessed kafkaModel) {
+        kafkaProducer.publishMessage(kafkaModel);
+    }
 }

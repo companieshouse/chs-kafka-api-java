@@ -32,7 +32,7 @@ class MessageSendMapperTest {
     ObjectMapper objectMapper;
 
     @Test
-    void mapShouldMapAllFieldsAndSerializeData() throws Exception {
+    void mapShouldMapAllFieldsAndSerializeData() {
         ObjectMapper mapper = new ObjectMapper();
         MessageSendMapper messageSendMapper = new MessageSendMapper(mapper);
 
@@ -55,7 +55,7 @@ class MessageSendMapperTest {
     }
 
     @Test
-    void map_shouldThrowSerDesExceptionOnSerializationError() throws Exception {
+    void map_shouldThrowSerDesExceptionOnSerializationError() {
         MessageSendMapper mapper = new MessageSendMapper(objectMapper);
 
         MessageSend request = createMessageSend();
