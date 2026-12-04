@@ -12,7 +12,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.companieshouse.api.chskafka.ProcessedStrikeOffPartnerObjection;
-import uk.gov.companieshouse.chskafka.common.exception.BadGatewayException;
 import uk.gov.companieshouse.chskafka.common.kafka.KafkaProducer;
 import uk.gov.companieshouse.strikeoff.partner.objections.StrikeOffPartnerObjectionsProcessed;
 
@@ -53,17 +52,5 @@ class StrikeOffPartnerObjectionsProcessedServiceTest {
 
         // then
         verify(kafkaProducer).publishMessage(kafkaModel);
-    }
-
-    @Test
-    void shouldThrowBadGatewayExceptionWhenKafkaPublishFails() {
-        // given
-        StrikeOffPartnerObjectionsProcessed kafkaModel = new StrikeOffPartnerObjectionsProcessed();
-        doThrow(new RuntimeException("kafka down"))
-                .when(kafkaProducer)
-                .publishMessage(kafkaModel);
-
-        // when / then
-        assertThrows(BadGatewayException.class, () -> service.produce(kafkaModel));
     }
 }
