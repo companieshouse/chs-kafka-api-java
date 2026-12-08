@@ -31,6 +31,9 @@
         <maven-dependency-plugin.version>3.10.0</maven-dependency-plugin.version>
         <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+        <hdrhistogram.version>2.2.2</hdrhistogram.version>
+        <!-- Load tests (virtual threads POC) are run on demand: -Dload.tests.excluded= -->
+        <load.tests.excluded>load</load.tests.excluded>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -181,6 +184,18 @@
             <artifactId>testcontainers-kafka</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- virtual threads POC: load test latency histograms and broker fault injection -->
+        <dependency>
+            <groupId>org.hdrhistogram</groupId>
+            <artifactId>HdrHistogram</artifactId>
+            <version>${hdrhistogram.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-toxiproxy</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
@@ -220,6 +235,7 @@
                     <argLine>${failsafeArgLine} -Dfile.encoding=UTF-8</argLine>
                     <classesDirectory>${project.build.outputDirectory}</classesDirectory>
                     <skipITs>${skip.integration.tests}</skipITs>
+                    <excludedGroups>${load.tests.excluded}</excludedGroups>
                 </configuration>
             </plugin>
             <plugin>

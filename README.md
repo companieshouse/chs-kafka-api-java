@@ -142,3 +142,6 @@ These instructions are for a local docker environment.
 | FILING_PROCESSED_TOPIC                        | The Kafka topic for filing processed messages                      | filing-processed                            |
 | STRIKE_OFF_PARTNER_OBJECTIONS_PROCESSED_TOPIC | The Kafka topic for strike-off partner objections processed events | strike-off-partner-objections-processed     |
 | MESSAGE_SEND_TOPIC                            | The Kafka topic for message send messages                          | message-send                                |
+| VIRTUAL_THREADS_ENABLED                       | Handle HTTP requests on Java virtual threads (POC, default false)  | false                                       |
+| VIRTUAL_THREADS_PINNING_DIAGNOSTICS           | Enable JFR recording and pinned-thread tracing (test envs only)    | false                                       |
+
